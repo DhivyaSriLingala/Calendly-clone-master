@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Calendly</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="static/main.css" rel='stylesheet' />
+    <script src='static/main.js'></script>
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="stylesheet" href="static/schedule.css">
+</head>
+
+<body>
+    <div class="container">
+        <section class="description-section">
+            <hgroup>
+                <h4 id="scheduler">ACME Sales</h4>
+                <h2 id="event">Pricing Review</h2>
+                <div class="icon-text-div">
+                    <img src="static/clock.svg" alt="clock-icon">
+                    <h4 id="duration">15 min</h4>
+                </div>
+            </hgroup>
+            <p id=description>Our team will meet with you to review pricing options.</p>
+        </section>
+        <div class="divider"></div>
+        <section id="calendar-section" class="body-section">
+            <h3>Select a Date & Time</h3>
+            <div id="schedule-div">
+                <div id="available-times-div">
+                    <!-- Available times -->
+                </div>
+                <div id="calendar"></div>
+            </div>
+        </section>
+
+        <section id="registration-section" class="body-section">
+            <!-- Form for registration -->
+            <form method="post" action="{{ url_for('register') }}">
+
+
+                <!-- Include hidden fields to capture selected date and time -->
+                <input type="hidden" id="selectedDate" name="Date" value="">
+                <input type="hidden" id="selectedTime" name="Time" value="">
+
+            </form>
+        </section>
+    </div>
+
+    <script src="static/event.js"></script>
+    <script src="static/index.js"></script>
+</body>
+
+</html>
